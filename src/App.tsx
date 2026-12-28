@@ -1,4 +1,9 @@
+import { Entete } from "./components/Entete.tsx";
 function App() {
- return <h1>Mini-boutique</h1>;
+  return (
+    <div>
+      <Entete nombreArticles={0} />
+    </div>
+  );
 }
 export default App;
