@@ -1,5 +1,5 @@
 import { Entete } from "./components/Entete.tsx";
-import { catalogue } from "./catalogue.ts"; 
+import { catalogue } from "./catalogue.ts";
 import { Catalogue } from "./components/Catalogue.tsx";
 import { Panier } from "./components/Panier.tsx";
 import { useState } from "react";
@@ -21,11 +21,14 @@ function App() {
   }
 
   const texte = recherche.trim().toLocaleLowerCase("fr");
-const produitsAffiches = catalogue.filter((p) => {
-  const bonneCategorie = categorie === "toutes" || p.categorie === categorie;
-  const correspondRecherche = p.nom.toLocaleLowerCase("fr").includes(texte);
-  return bonneCategorie && correspondRecherche;
-});
+  const produitsAffiches = catalogue.filter((produit) => {
+    const bonneCategorie =
+      categorie === "toutes" || produit.categorie === categorie;
+    const correspondRecherche = produit.nom
+      .toLocaleLowerCase("fr")
+      .includes(texte);
+    return bonneCategorie && correspondRecherche;
+  });
 
   return (
     <>
